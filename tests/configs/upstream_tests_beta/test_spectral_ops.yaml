@@ -16,7 +16,6 @@ test_suite_config:
         # They are classified as xfail due to unsupported dtypes (ComplexFloat, ComplexDouble, Half) on the Spyre backend.
         # The primary limitation is the lack of support for complex and half-precision floating-point dtypes.
         - names:
-            - TestFFT::test_batch_istft
             - TestFFT::test_complex_stft_onesided
             - TestFFT::test_empty_ifft
             - TestFFT::test_fft2_fftn_equivalence
@@ -54,22 +53,30 @@ test_suite_config:
         # They are classified as 'skip' because they do not engage the torch-spyre layer, which is responsible for handling device-specific operations.
         # The relevance of these tests is limited due to Spyre's current focus on other operations and data types.
         - names:
-            - TestFFT::test_fftfreq_out # segmentation fault
             - TestFFT::test_stft_window_device
             - TestFFT::test_istft_requires_window
             - TestFFT::test_stft_align_to_window_only_requires_non_center
             - TestFFT::test_stft_requires_complex
             - TestFFT::test_stft_requires_window
           mode: skip  # does not engage the torch-spyre layer
-        - names:
-            - TestFFT::test_istft_throws
-          mode: skip
         # Upstream regression: test_empty_fft now fails on the Spyre backend with
         # RuntimeError: Spyre backend does not support dtype ComplexFloat, across all four
         # of its (refs/non-refs x hfft/irfft) subtests.
+        # Set to xfail by the delta pipeline (decide.py, 2026-12-17).
+        # test_fftfreq_out: RuntimeError: Invalid device sizes for host sizes. Expected: 50, got: 0
+        # test_istft_throws: RuntimeError: Spyre backend does not support dtype ComplexFloat
+        - names:
+            - TestFFT::test_fftfreq_out
+            - TestFFT::test_istft_throws
+          mode: xfail
+        # Set to mandatory_success by the delta pipeline (decide.py, 2026-12-17).
         - names:
             - TestFFT::test_empty_fft
-          mode: skip  # skip: unsupported ComplexFloat dtype on upstream PyTorch bump
+          mode: mandatory_success
+          edits:
+            dtypes:
+              exclude:
+                - name: float32
 
   global:
     supported_dtypes:
