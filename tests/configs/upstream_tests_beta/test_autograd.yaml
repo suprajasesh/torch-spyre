@@ -1,0 +1,2286 @@
+# test-discovery merged config from run test_autograd_log_20261220_172442 (test_merged.yaml), written by decide.py 2026-12-22.
+test_suite_config:
+  labels: [trunk]
+  files:
+    - path: ${TORCH_ROOT}/test/test_autograd.py
+      unlisted_test_mode: skip
+      tests:
+        - names:
+            - TestAutograd::test_checkpointing
+            - TestAutograd::test_checkpointing_without_reentrant
+            - TestAutogradDeviceType::test_copy_forward_ad_same_layout_copies_grad
+            - TestAutogradDeviceType::test_cross_device_reentrant_autograd
+            - TestAutogradDeviceType::test_free_unneeded_tensor
+            - TestAutogradDeviceType::test_grad_assignment
+            - TestAutogradDeviceType::test_grad_unused_input_error_message
+            - TestAutogradDeviceType::test_inplace_on_view_multi_output_safe
+            - TestAutogradDeviceType::test_non_differentiable_ops
+            - TestAutogradDeviceType::test_profiler_emit_itt
+            - TestAutogradDeviceType::test_reentrant_parent_error_on_cpu
+            - TestAutogradDeviceType::test_requires_grad_factory
+            - TestAutogradDeviceType::test_resize_version_bump
+            - TestAutogradDeviceType::test_set_requires_grad_only_for_floats
+            - TestAutogradDeviceType::test_simple_reentrant_cross_device
+            - TestAutogradDeviceType::test_warning_in_backward
+            - TestAutogradMultipleDispatch::test_foward_mode_AD
+          mode: mandatory_success
+        - names:
+            - TestAutograd::test_checkpointing_without_reentrant_dataparallel
+            - TestMultithreadAutograd::test_dataparallel_saved_tensors_hooks
+          mode: xfail  # xfail: AttributeError
+        - names:
+            - TestAutogradDeviceType::test_advanced_indexing_backwards_large
+          mode: xfail  # xfail: NotImplementedError
+        - names:
+            - TestAutogradDeviceType::test_advanced_indexing_backwards_memory_format
+            - TestAutogradDeviceType::test_copy_
+            - TestAutogradDeviceType::test_copy_r_to_c
+            - TestAutogradDeviceType::test_enforce_grad_layout_policy
+            - TestAutogradDeviceType::test_inplace_multiple_output_view_of_view
+            - TestAutogradDeviceType::test_inplace_on_view_backprop_base
+            - TestAutogradDeviceType::test_inplace_on_view_backprop_view_of_view
+            - TestAutogradDeviceType::test_inplace_on_view_gradcheck
+            - TestAutogradDeviceType::test_inplace_on_view_makes_base_require_grad
+            - TestAutogradDeviceType::test_inplace_on_view_modify_base
+            - TestAutogradDeviceType::test_inplace_on_view_of_multiple_output_view
+            - TestAutogradDeviceType::test_inplace_on_view_python
+            - TestAutogradDeviceType::test_inplace_on_view_then_no_grad
+            - TestAutogradDeviceType::test_mv_grad_stride_0
+            - TestAutogradDeviceType::test_parameter_resize
+            - TestAutogradDeviceType::test_pow_real_negative_base_complex_exponent
+            - TestAutogradDeviceType::test_pyscalar_conversions
+            - TestAutogradDeviceType::test_scatter_index_reduce_amin_amax_aminmax_backprops_to_all_values
+            - TestAutogradDeviceType::test_to_r_to_c
+            - TestAutogradDeviceType::test_where_functional
+            - TestAutogradDeviceType::test_where_scalar
+            - TestAutogradMultipleDispatch::test_autograd_composite_implicit_and_dispatch_registration
+            - TestAutogradMultipleDispatch::test_autograd_multiple_dispatch_registrations
+            - TestAutogradMultipleDispatch::test_per_dispatch_key_input_saving
+            - TestAutogradStreamSynchronization::test_consumer_to_single_producer_case_2_correctness
+            - TestAutogradStreamSynchronization::test_side_stream_backward_overlap
+            - TestAutogradStreamSynchronization::test_warn_on_accumulate_grad_stream_mismatch_flag
+          mode: xfail  # xfail: RuntimeError
+        - names:
+            - TestAutogradDeviceType::test_complex_scalar_backward
+            - TestAutogradDeviceType::test_copy_forward_ad_broadcasting
+            - TestAutogradDeviceType::test_inplace_on_view_backprop_view
+            - TestAutogradDeviceType::test_inplace_on_view_multi_output_unsafe
+            - TestAutogradDeviceType::test_inplace_on_view_non_contig
+            - TestAutogradDeviceType::test_inplace_on_view_of_view
+            - TestAutogradDeviceType::test_rnn_backward_to_input_but_not_parameters
+            - TestAutogradDeviceType::test_sparse_mask_autograd
+            - TestAutogradDeviceType::test_zero_dim_param_mixed_device_grad
+            - TestAutogradMultipleDispatch::test_view_copy
+          mode: xfail  # xfail: torch._inductor.exc.InductorError
+        - names:
+            - TestAutogradDeviceType::test_min_max_aminmax_median_backprops_to_all_values
+          mode: xfail  # xfail: SubtestFailure
+        - names:
+            - TestAutogradDeviceType::test_profiler_emit_nvtx
+          mode: xfail  # xfail: AssertionError
+        - names:
+            - TestAllowMutationOnSaved::test_backward_out_of_context
+            - TestAllowMutationOnSaved::test_basic
+            - TestAllowMutationOnSaved::test_disallow_nesting
+            - TestAllowMutationOnSaved::test_double_backward
+            - TestAllowMutationOnSaved::test_inplace_foreach
+            - TestAllowMutationOnSaved::test_save_base_and_modify_view
+            - TestAllowMutationOnSaved::test_save_view_modify_base
+            - TestAllowMutationOnSaved::test_saved_but_not_anymore
+            - TestAllowMutationOnSaved::test_saved_same_tensor_different_versions
+            - TestAllowMutationOnSaved::test_saved_same_tensor_many_times
+            - TestAllowMutationOnSaved::test_views
+            - TestAllowMutationOnSaved::test_with_math_views
+            - TestAllowMutationOnSaved::test_with_out_variant
+            - TestAutograd::test_access_saved_tensor_twice_without_recomputation_works
+            - TestAutograd::test_accumulate_grad
+            - TestAutograd::test_accumulate_grad_posthooks_can_observe_tensor_prehook
+            - TestAutograd::test_accumulate_grad_posthooks_should_not_execute
+            - TestAutograd::test_accumulate_grad_tensor_reference
+            - TestAutograd::test_accumulate_grad_with_zero_numel_grad
+            - TestAutograd::test_anomaly_assign_parent_cleanup
+            - TestAutograd::test_anomaly_detect_nan
+            - TestAutograd::test_anomaly_grad_warnings
+            - TestAutograd::test_anomaly_mode_no_check_nan
+            - TestAutograd::test_attribute_deletion
+            - TestAutograd::test_autograd_inplace_view_of_view
+            - TestAutograd::test_autograd_inplace_views_creation_meta
+            - TestAutograd::test_autograd_inplace_views_cross_dtype
+            - TestAutograd::test_autograd_multiple_views_python
+            - TestAutograd::test_autograd_node_isinstance
+            - TestAutograd::test_autograd_print_tensor
+            - TestAutograd::test_autograd_python_custom_function_inplace
+            - TestAutograd::test_autograd_simple_views_python
+            - TestAutograd::test_autograd_views_codegen
+            - TestAutograd::test_backward
+            - TestAutograd::test_backward_badcalls
+            - TestAutograd::test_backward_copy
+            - TestAutograd::test_backward_create_graph_warns
+            - TestAutograd::test_backward_dict_inputs
+            - TestAutograd::test_backward_dict_inputs_empty
+            - TestAutograd::test_backward_dict_inputs_tensor_backward
+            - TestAutograd::test_backward_hook_relative_ordering
+            - TestAutograd::test_backward_no_grad
+            - TestAutograd::test_backward_to_node
+            - TestAutograd::test_backward_twice_retained_graph_with_saved_values
+            - TestAutograd::test_backward_twice_retained_graph_without_saved_values
+            - TestAutograd::test_backward_twice_with_saved_values
+            - TestAutograd::test_backward_twice_without_saved_values
+            - TestAutograd::test_backward_with_inputs
+            - TestAutograd::test_backward_with_nonleaf_inputs
+            - TestAutograd::test_backward_with_scalar_input
+            - TestAutograd::test_batch_norm_errors_on_third_order_grad
+            - TestAutograd::test_calculate_shape_util
+            - TestAutograd::test_callback_adds_callback
+            - TestAutograd::test_callback_propagates_errors_from_device_thread
+            - TestAutograd::test_checkpoint_automatic_dynamic_graph_shadowing
+            - TestAutograd::test_checkpoint_automatic_dynamic_lru_disabled_workaround
+            - TestAutograd::test_checkpoint_automatic_dynamic_mark_dynamic_workaround
+            - TestAutograd::test_checkpoint_compile_no_recompile
+            - TestAutograd::test_checkpoint_detects_non_determinism
+            - TestAutograd::test_checkpoint_device_context_fn
+            - TestAutograd::test_checkpoint_error_suggests_mark_dynamic
+            - TestAutograd::test_checkpoint_graph_execution_group
+            - TestAutograd::test_checkpoint_sequential_warns_if_use_reentrant_not_passed_explcitly
+            - TestAutograd::test_checkpoint_valid_reset_on_error
+            - TestAutograd::test_checkpoint_warns_if_use_reentrant_not_passed_explcitly
+            - TestAutograd::test_checkpointing_non_reentrant_autocast_cpu
+            - TestAutograd::test_checkpointing_non_reentrant_autocast_gpu
+            - TestAutograd::test_checkpointing_without_reentrant_arbitrary_input_output
+            - TestAutograd::test_checkpointing_without_reentrant_context_fn_cannot_suppress_forward_exception
+            - TestAutograd::test_checkpointing_without_reentrant_context_fn_exits_on_forward_exception
+            - TestAutograd::test_checkpointing_without_reentrant_correct_grad
+            - TestAutograd::test_checkpointing_without_reentrant_custom_function_works
+            - TestAutograd::test_checkpointing_without_reentrant_detached_tensor
+            - TestAutograd::test_checkpointing_without_reentrant_detached_tensor_use_reentrant_False
+            - TestAutograd::test_checkpointing_without_reentrant_detached_tensor_use_reentrant_True
+            - TestAutograd::test_checkpointing_without_reentrant_input_requires_grad_False
+            - TestAutograd::test_checkpointing_without_reentrant_input_requires_grad_True
+            - TestAutograd::test_checkpointing_without_reentrant_memory_savings
+            - TestAutograd::test_checkpointing_without_reentrant_parameter_used_in_an_out
+            - TestAutograd::test_checkpointing_without_reentrant_saved_object_identity
+            - TestAutograd::test_checkpointing_without_reentrant_with_block_mask
+            - TestAutograd::test_checkpointing_without_reentrant_with_context_fn
+            - TestAutograd::test_clear_saved_tensors_on_access
+            - TestAutograd::test_clear_saved_tensors_on_access_double_access_error
+            - TestAutograd::test_copy_slices_graph_task_updates
+            - TestAutograd::test_copy_slices_wrapped_node
+            - TestAutograd::test_create_graph_and_full_backward_hook_cycle
+            - TestAutograd::test_ctx_output_grad_dtype
+            - TestAutograd::test_ctx_output_grad_dtype_accumulation
+            - TestAutograd::test_ctx_output_grad_dtype_aliased_outputs
+            - TestAutograd::test_ctx_output_grad_dtype_bfloat16_bfloat16
+            - TestAutograd::test_ctx_output_grad_dtype_called_twice
+            - TestAutograd::test_ctx_output_grad_dtype_declared3_float64
+            - TestAutograd::test_ctx_output_grad_dtype_declared_unset_bfloat16
+            - TestAutograd::test_ctx_output_grad_dtype_float16_float16
+            - TestAutograd::test_ctx_output_grad_dtype_float32_float32
+            - TestAutograd::test_ctx_output_grad_dtype_multiple_outputs
+            - TestAutograd::test_ctx_output_grad_dtype_no_leak_from_returned_input
+            - TestAutograd::test_ctx_output_grad_dtype_return_as_is_non_differentiable
+            - TestAutograd::test_ctx_output_grad_dtype_setup_context
+            - TestAutograd::test_ctx_output_grad_dtype_validation
+            - TestAutograd::test_current_graph_task_execution_order
+            - TestAutograd::test_current_graph_task_id
+            - TestAutograd::test_current_node
+            - TestAutograd::test_custom_autograd_ac_early_stop
+            - TestAutograd::test_custom_autograd_no_early_free
+            - TestAutograd::test_custom_autograd_repeated_grad_grad
+            - TestAutograd::test_custom_function_apply_kwargs
+            - TestAutograd::test_custom_function_apply_kwargs_errors
+            - TestAutograd::test_custom_function_apply_kwargs_required
+            - TestAutograd::test_custom_function_apply_kwargs_setup_context
+            - TestAutograd::test_custom_function_apply_kwargs_tensor
+            - TestAutograd::test_custom_function_boxed_grads
+            - TestAutograd::test_custom_function_boxed_grads_chain
+            - TestAutograd::test_custom_function_boxed_grads_cleanup_on_error
+            - TestAutograd::test_custom_function_boxed_grads_direct_apply
+            - TestAutograd::test_custom_function_boxed_grads_materialize_grads
+            - TestAutograd::test_custom_function_boxed_grads_multi_output
+            - TestAutograd::test_custom_function_boxed_grads_no_extra_refs
+            - TestAutograd::test_custom_function_boxed_grads_none_grads
+            - TestAutograd::test_custom_function_boxed_grads_single_list_arg
+            - TestAutograd::test_custom_function_cycle
+            - TestAutograd::test_custom_function_error
+            - TestAutograd::test_custom_function_exception
+            - TestAutograd::test_custom_function_forward_mode_forward_is_no_op
+            - TestAutograd::test_custom_function_forward_mode_inplace_checks
+            - TestAutograd::test_custom_function_forward_mode_non_differentiable
+            - TestAutograd::test_custom_function_forward_mode_non_tensor_before_tensor_args
+            - TestAutograd::test_custom_function_forward_mode_view_checks
+            - TestAutograd::test_custom_function_forward_mode_wrong_formula
+            - TestAutograd::test_custom_function_inplace_on_non_default_view
+            - TestAutograd::test_custom_function_inplace_on_view_of_leaf
+            - TestAutograd::test_custom_function_local_inplace
+            - TestAutograd::test_custom_function_mark_dirty_not_differentiable
+            - TestAutograd::test_custom_function_mark_output_view_of_intermediate
+            - TestAutograd::test_custom_function_no_tensors
+            - TestAutograd::test_custom_function_non_tensor_inputs_outputs
+            - TestAutograd::test_custom_function_preserve_torch_function_when_return_as_is
+            - TestAutograd::test_custom_function_return_view_in_nograd
+            - TestAutograd::test_custom_function_save_for_forward
+            - TestAutograd::test_custom_function_saved_tensors
+            - TestAutograd::test_custom_function_saving_mutated_view_no_leak
+            - TestAutograd::test_custom_function_setup_context_multi_input
+            - TestAutograd::test_custom_function_setup_context_multi_output
+            - TestAutograd::test_custom_function_setup_context_releases_return_value
+            - TestAutograd::test_custom_function_setup_context_simple
+            - TestAutograd::test_custom_function_vmap_defaults
+            - TestAutograd::test_deep_reentrant
+            - TestAutograd::test_default_saved_tensors_hooks_double_backward
+            - TestAutograd::test_dep_nograd
+            - TestAutograd::test_dependent_backward
+            - TestAutograd::test_detach
+            - TestAutograd::test_detach_base
+            - TestAutograd::test_detach_then_inplace_raises_in_autograd
+            - TestAutograd::test_diagonal_expanded_v
+            - TestAutograd::test_dir
+            - TestAutograd::test_disabling_saved_tensor_hooks
+            - TestAutograd::test_disabling_saved_tensor_hooks_nested
+            - TestAutograd::test_dont_materialize_grads
+            - TestAutograd::test_duplicate_backward_root
+            - TestAutograd::test_enable_grad_decorator_no_paren
+            - TestAutograd::test_first_grad_fn_access_in_no_grad_mode
+            - TestAutograd::test_forward_traceback_preserves_exception_with_checkpoint
+            - TestAutograd::test_free_deep_graph
+            - TestAutograd::test_free_deep_graph_complicated
+            - TestAutograd::test_free_deep_graph_pyfunction
+            - TestAutograd::test_full_backward_hook_double_backward
+            - TestAutograd::test_function
+            - TestAutograd::test_function_returns_input
+            - TestAutograd::test_function_returns_undefined_tensor
+            - TestAutograd::test_gc_in_destructor
+            - TestAutograd::test_get_data_and_hooks_from_raw_saved_variable
+            - TestAutograd::test_grad
+            - TestAutograd::test_grad_badcalls
+            - TestAutograd::test_grad_batched_grad
+            - TestAutograd::test_grad_dict_inputs
+            - TestAutograd::test_grad_dict_inputs_allow_unused
+            - TestAutograd::test_grad_dict_inputs_batched_grads
+            - TestAutograd::test_grad_dict_inputs_create_graph
+            - TestAutograd::test_grad_dict_inputs_empty
+            - TestAutograd::test_grad_dict_inputs_materialize_grads
+            - TestAutograd::test_grad_dict_inputs_non_string_keys
+            - TestAutograd::test_grad_dict_inputs_ordered_dict
+            - TestAutograd::test_grad_dtype
+            - TestAutograd::test_grad_empty_inputs
+            - TestAutograd::test_grad_fn_attr_bindings
+            - TestAutograd::test_grad_fn_badcalls
+            - TestAutograd::test_grad_fn_input_metadata
+            - TestAutograd::test_grad_fn_prehooks
+            - TestAutograd::test_grad_fn_prehooks_multiple_outputs
+            - TestAutograd::test_grad_fn_prehooks_remove_hooks
+            - TestAutograd::test_grad_materialize_grads
+            - TestAutograd::test_grad_mode_class_decoration
+            - TestAutograd::test_grad_mode_restored_reentrant
+            - TestAutograd::test_grad_nonleaf
+            - TestAutograd::test_grad_nonleaf_many_outputs
+            - TestAutograd::test_grad_nonleaf_register_hook
+            - TestAutograd::test_grad_thread_safety
+            - TestAutograd::test_grad_to_node
+            - TestAutograd::test_grad_to_node_inplace
+            - TestAutograd::test_grad_to_node_materialize
+            - TestAutograd::test_grad_to_node_multi
+            - TestAutograd::test_grad_to_node_set
+            - TestAutograd::test_grad_unreachable
+            - TestAutograd::test_grad_unreachable_discovery
+            - TestAutograd::test_gradcheck_adjusted_atol_complex_inputs
+            - TestAutograd::test_gradcheck_backward_mul_by_grad_output
+            - TestAutograd::test_gradcheck_check_batched_grad
+            - TestAutograd::test_gradcheck_check_forward_or_backward_only
+            - TestAutograd::test_gradcheck_check_no_differentiable_outputs
+            - TestAutograd::test_gradcheck_complex_non_complex_outputs
+            - TestAutograd::test_gradcheck_custom_error
+            - TestAutograd::test_gradcheck_default_device_placement_context
+            - TestAutograd::test_gradcheck_dense_and_sparse_inputs
+            - TestAutograd::test_gradcheck_forward_ad
+            - TestAutograd::test_gradcheck_forward_ad_batched_grad
+            - TestAutograd::test_gradcheck_forward_ad_respects_requires_grad
+            - TestAutograd::test_gradcheck_forward_ad_runs_with_no_requires_grad
+            - TestAutograd::test_gradcheck_get_analytical_jacobian
+            - TestAutograd::test_gradcheck_get_numerical_jacobian
+            - TestAutograd::test_gradcheck_input
+            - TestAutograd::test_gradcheck_input_layout0
+            - TestAutograd::test_gradcheck_input_layout1
+            - TestAutograd::test_gradcheck_input_layout2
+            - TestAutograd::test_gradcheck_input_layout3
+            - TestAutograd::test_gradcheck_input_layout4
+            - TestAutograd::test_gradcheck_jacobian_mismatch
+            - TestAutograd::test_gradcheck_multiple_mkldnn_inputs
+            - TestAutograd::test_gradcheck_nondeterministic
+            - TestAutograd::test_gradcheck_output_shape_or_dtype_depend_on_values
+            - TestAutograd::test_gradcheck_single_input
+            - TestAutograd::test_gradcheck_test_outputs
+            - TestAutograd::test_gradcheck_undefined_grad
+            - TestAutograd::test_gradcheck_validates_input_mkldnn
+            - TestAutograd::test_gradcheck_validates_inputs
+            - TestAutograd::test_gradient_edge_graph_ownership
+            - TestAutograd::test_gradient_edge_output
+            - TestAutograd::test_graph_save_on_cpu
+            - TestAutograd::test_graph_save_on_cpu_cuda
+            - TestAutograd::test_hessian_vector
+            - TestAutograd::test_hook_closure_cycle
+            - TestAutograd::test_hook_closure_cycle_use_custom_function_False_use_tensor_hook_False
+            - TestAutograd::test_hook_closure_cycle_use_custom_function_False_use_tensor_hook_True
+            - TestAutograd::test_hook_closure_cycle_use_custom_function_True_use_tensor_hook_False
+            - TestAutograd::test_hook_closure_cycle_use_custom_function_True_use_tensor_hook_True
+            - TestAutograd::test_hook_edge_case_when_called_with_grad
+            - TestAutograd::test_hook_none
+            - TestAutograd::test_hook_with_no_name
+            - TestAutograd::test_hooks
+            - TestAutograd::test_hooks_cpp
+            - TestAutograd::test_increment_version
+            - TestAutograd::test_index_backward_does_not_save_tensor
+            - TestAutograd::test_indexing
+            - TestAutograd::test_indexing_duplicates
+            - TestAutograd::test_inplace
+            - TestAutograd::test_inplace_not_requires_grad
+            - TestAutograd::test_inplace_on_view_backward
+            - TestAutograd::test_inplace_on_view_leaf_errors
+            - TestAutograd::test_inplace_on_view_saved_output
+            - TestAutograd::test_inplace_on_view_weak_grad_fn
+            - TestAutograd::test_inplace_version_error_shows_forward_op_name
+            - TestAutograd::test_input_buffer_accum
+            - TestAutograd::test_integer_outputs
+            - TestAutograd::test_invalid_gradients
+            - TestAutograd::test_isolated_node
+            - TestAutograd::test_leaf_assignment
+            - TestAutograd::test_legacy_function_deprecation_exception
+            - TestAutograd::test_lobpcg
+            - TestAutograd::test_mark_non_differentiable
+            - TestAutograd::test_mark_non_differentiable_mixed
+            - TestAutograd::test_mark_non_differentiable_none
+            - TestAutograd::test_materialize_grads
+            - TestAutograd::test_multi_backward
+            - TestAutograd::test_multi_backward_no_grad
+            - TestAutograd::test_multi_grad_all_hooks
+            - TestAutograd::test_multi_grad_any_hooks
+            - TestAutograd::test_multi_grad_hooks_invalid_mode
+            - TestAutograd::test_multiple_insert_removal_caching
+            - TestAutograd::test_naughty_anomaly_access
+            - TestAutograd::test_naughty_autograd_function_attribute_access
+            - TestAutograd::test_naughty_autograd_function_stashing_ctx
+            - TestAutograd::test_needs_input_grad_setter_roundtrip
+            - TestAutograd::test_needs_input_grad_setter_roundtrip_num_inputs_2
+            - TestAutograd::test_needs_input_grad_setter_roundtrip_num_inputs_25
+            - TestAutograd::test_nested_anomaly_detect_nan
+            - TestAutograd::test_nested_anomaly_printstack_cleanup
+            - TestAutograd::test_next_functions
+            - TestAutograd::test_no_grad
+            - TestAutograd::test_no_grad_assignment
+            - TestAutograd::test_no_grad_copy
+            - TestAutograd::test_no_grad_copy_sparse
+            - TestAutograd::test_no_grad_input
+            - TestAutograd::test_no_grad_modifies_version
+            - TestAutograd::test_no_grad_python_function
+            - TestAutograd::test_no_requires_grad_inplace
+            - TestAutograd::test_no_unnecessary_save
+            - TestAutograd::test_no_unnecessary_unwrapping
+            - TestAutograd::test_node_creation_hook
+            - TestAutograd::test_node_creation_hook_accumulate_grad
+            - TestAutograd::test_node_creation_hook_accumulate_grad_reuse_no_fire
+            - TestAutograd::test_node_creation_hook_checkpoint_recompute
+            - TestAutograd::test_node_creation_hook_custom_function
+            - TestAutograd::test_node_creation_hook_delayed_error
+            - TestAutograd::test_node_creation_hook_during_backward
+            - TestAutograd::test_node_creation_hook_error_propagates
+            - TestAutograd::test_node_creation_hook_fallback_multi_output_fires_once
+            - TestAutograd::test_node_creation_hook_foreach
+            - TestAutograd::test_node_creation_hook_foreach_inplace
+            - TestAutograd::test_node_creation_hook_inplace
+            - TestAutograd::test_node_creation_hook_inplace_on_view_fires_on_copy_slices
+            - TestAutograd::test_node_creation_hook_multi_output_fires_once
+            - TestAutograd::test_node_creation_hook_must_return_none
+            - TestAutograd::test_node_creation_hook_nesting
+            - TestAutograd::test_node_creation_hook_no_fire_outside_context
+            - TestAutograd::test_node_creation_hook_ops_in_hook_raise
+            - TestAutograd::test_node_creation_hook_register_backward_hooks
+            - TestAutograd::test_node_creation_hook_saved_tensors_populated
+            - TestAutograd::test_node_creation_hook_saved_tensors_populated_custom_function
+            - TestAutograd::test_node_creation_hook_view_of_modified_base
+            - TestAutograd::test_node_ordering_when_none_returned
+            - TestAutograd::test_node_post_hook_registered_during_unpack_hook
+            - TestAutograd::test_not_implemented_fwad
+            - TestAutograd::test_not_implemented_grad
+            - TestAutograd::test_numpy_requires_grad
+            - TestAutograd::test_once_differentiable
+            - TestAutograd::test_out_variant
+            - TestAutograd::test_out_variant_raises_when_inputs_require_grad
+            - TestAutograd::test_pack_hook_with_inplace_modification_should_fail
+            - TestAutograd::test_pickle
+            - TestAutograd::test_post_accumulate_grad_hook_e2e
+            - TestAutograd::test_post_accumulate_grad_hook_gets_cleaned_up
+            - TestAutograd::test_post_accumulate_grad_hook_multiple_hooks
+            - TestAutograd::test_post_accumulate_grad_hook_multiple_tensors
+            - TestAutograd::test_post_accumulate_grad_hook_on_non_leaf
+            - TestAutograd::test_post_accumulate_grad_hook_ordering
+            - TestAutograd::test_post_accumulate_grad_hook_returns_not_None
+            - TestAutograd::test_pow_zero_tensor_gradient
+            - TestAutograd::test_power_function
+            - TestAutograd::test_prehook_ordering
+            - TestAutograd::test_profiler
+            - TestAutograd::test_profiler_aggregation_fake
+            - TestAutograd::test_profiler_aggregation_lstm
+            - TestAutograd::test_profiler_aggregation_table
+            - TestAutograd::test_profiler_function_event_avg
+            - TestAutograd::test_profiler_propagation
+            - TestAutograd::test_profiler_seq_nr
+            - TestAutograd::test_profiler_shapes
+            - TestAutograd::test_profiler_unboxed_only
+            - TestAutograd::test_pynode_destruction_deadlock
+            - TestAutograd::test_record_function
+            - TestAutograd::test_record_function_callbacks
+            - TestAutograd::test_record_function_legacy
+            - TestAutograd::test_record_function_multithreaded
+            - TestAutograd::test_reentrant_child_error
+            - TestAutograd::test_reentrant_priority
+            - TestAutograd::test_reentrant_with_callbacks_both_depths
+            - TestAutograd::test_reentrant_with_callbacks_depth_0
+            - TestAutograd::test_reentrant_with_callbacks_depth_1
+            - TestAutograd::test_reentrant_with_leaf_variable_hook
+            - TestAutograd::test_reentrant_with_non_leaf_variable_hook
+            - TestAutograd::test_requires_grad
+            - TestAutograd::test_requires_grad_
+            - TestAutograd::test_requires_grad_inplace
+            - TestAutograd::test_retain_grad
+            - TestAutograd::test_retain_grad_cycle
+            - TestAutograd::test_retain_grad_inplace
+            - TestAutograd::test_retain_grad_inplace_over_view
+            - TestAutograd::test_retains_grad_can_always_observe_tensor_prehook
+            - TestAutograd::test_retains_grad_inplace_multiple_outputs
+            - TestAutograd::test_return_duplicate
+            - TestAutograd::test_return_duplicate_inplace
+            - TestAutograd::test_return_leaf
+            - TestAutograd::test_return_leaf_inplace
+            - TestAutograd::test_save_none_for_backward
+            - TestAutograd::test_save_on_cpu_and_checkpoint
+            - TestAutograd::test_save_output_nr
+            - TestAutograd::test_saved_tensor_constructor_forbidden_without_flag
+            - TestAutograd::test_saved_tensor_constructor_with_hooks
+            - TestAutograd::test_saved_tensor_hooks_custom_error_propagation
+            - TestAutograd::test_saved_tensor_hooks_custom_function_intermediates
+            - TestAutograd::test_saved_tensor_hooks_extra_enter_during_bw_no_leak
+            - TestAutograd::test_saved_tensor_hooks_extra_exit_during_bw_no_crash
+            - TestAutograd::test_saved_tensors_hook_version_counter_not_shared
+            - TestAutograd::test_saved_variable_packing_unpacking_did_not_save_original_with_default_hooks
+            - TestAutograd::test_saved_variable_packing_unpacking_did_not_save_original_with_hooks
+            - TestAutograd::test_saved_variable_packing_unpacking_saved_original_with_default_hooks
+            - TestAutograd::test_saved_variable_packing_unpacking_saved_original_with_hooks
+            - TestAutograd::test_saved_variable_saved_original_inplace_detach
+            - TestAutograd::test_saved_variable_version_counter
+            - TestAutograd::test_saved_variables_deprecated
+            - TestAutograd::test_saving_variable_to_disk
+            - TestAutograd::test_scalar_grad_mixed_device
+            - TestAutograd::test_select_expanded_v
+            - TestAutograd::test_select_sum
+            - TestAutograd::test_set_data_preserve_pyobj
+            - TestAutograd::test_set_data_self_requires_grad
+            - TestAutograd::test_set_data_tensorimpl_type
+            - TestAutograd::test_set_grad_coroutines
+            - TestAutograd::test_set_grad_coroutines_benign_exceptions
+            - TestAutograd::test_set_grad_coroutines_critical_exceptions
+            - TestAutograd::test_set_grad_coroutines_exit
+            - TestAutograd::test_set_grad_enabled
+            - TestAutograd::test_set_grad_enabled_wraps
+            - TestAutograd::test_set_grad_generator_functions
+            - TestAutograd::test_set_grad_generator_functions_recursive
+            - TestAutograd::test_set_materialize_non_diff_grads
+            - TestAutograd::test_setitem
+            - TestAutograd::test_setitem_mask
+            - TestAutograd::test_setting_default_saved_variable_hooks_twice_should_not_fail
+            - TestAutograd::test_setting_default_saved_variable_hooks_twice_should_use_inner
+            - TestAutograd::test_setup_context_when_forward_has_default_args
+            - TestAutograd::test_shape
+            - TestAutograd::test_sharded_grad
+            - TestAutograd::test_simple_reentrant
+            - TestAutograd::test_slice_expanded_v
+            - TestAutograd::test_sparse_gather_both_scalar
+            - TestAutograd::test_sparse_gather_dim0
+            - TestAutograd::test_sparse_gather_dim1
+            - TestAutograd::test_sparse_gather_dim_neg
+            - TestAutograd::test_sparse_gather_ind_scalar
+            - TestAutograd::test_sparse_gather_x_scalar
+            - TestAutograd::test_sparse_mm_backward
+            - TestAutograd::test_tensor_grad_warnings
+            - TestAutograd::test_tensor_hooks_inplace
+            - TestAutograd::test_tensor_hooks_inplace_multiple_outputs
+            - TestAutograd::test_tensor_hooks_inplace_over_view
+            - TestAutograd::test_thread_shutdown
+            - TestAutograd::test_to_sparse_backward
+            - TestAutograd::test_too_many_grads
+            - TestAutograd::test_type_conversions
+            - TestAutograd::test_unpack_hooks_exec_count
+            - TestAutograd::test_unrelated_inputs
+            - TestAutograd::test_unsafe_set_version_counter
+            - TestAutograd::test_unused_grad_requires_grad_with_materialize
+            - TestAutograd::test_unused_output
+            - TestAutograd::test_var_mean_differentiable
+            - TestAutograd::test_variable_traverse
+            - TestAutograd::test_version_counter
+            - TestAutograd::test_view_func_replay
+            - TestAutograd::test_view_func_replay_with_modified_state
+            - TestAutograd::test_view_replay_enabled
+            - TestAutograd::test_volatile_deprecated
+            - TestAutograd::test_will_engine_execute_node
+            - TestAutograd::test_wrapped_number_saved_tensors_hooks
+            - TestAutogradComplex::test_view_func_for_complex_views
+            - TestAutogradComplex::test_view_with_multi_output
+            - TestAutogradDeviceType::test_backward_device
+            - TestAutogradDeviceType::test_gradcheck_input_output_different_device
+            - TestAutogradDeviceType::test_inplace_on_view_multiple_outputs
+            - TestAutogradDeviceType::test_inplace_on_view_undefined_grad_output
+            - TestAutogradDeviceType::test_inputbuffer_add_multidevice
+            - TestAutogradDeviceType::test_pin_memory
+            - TestAutogradDeviceType::test_scatter_index_reduce_prod_gradgrad_error
+            - TestAutogradDeviceType::test_strided_leaf_grad_layout
+            - TestAutogradDeviceType::test_unused_output_device
+            - TestAutogradForwardModeBatchedGrad::test_inplace_on_view_not_same_layout
+            - TestAutogradForwardModeBatchedGrad::test_inplace_on_view_same_layout
+            - TestAutogradForwardModeBatchedGrad::test_metadata_check_for_storage_numel_skipped
+            - TestAutogradForwardModeBatchedGrad::test_out_of_place_basic
+            - TestAutogradForwardModeBatchedGrad::test_out_of_place_not_same_layout
+            - TestAutogradForwardMode::test_advanced_packing_unpacking
+            - TestAutogradForwardMode::test_backward_graph_destruction
+            - TestAutogradForwardMode::test_basic_packing_unpacking
+            - TestAutogradForwardMode::test_codegen_ignores_undefined_outputs
+            - TestAutogradForwardMode::test_create_new_zeros_with_same_meta
+            - TestAutogradForwardMode::test_default_level
+            - TestAutogradForwardMode::test_detach_view_tracking
+            - TestAutogradForwardMode::test_forward_level_cleanup
+            - TestAutogradForwardMode::test_fwd_grad_enabled
+            - TestAutogradForwardMode::test_grad_cleanup
+            - TestAutogradForwardMode::test_make_dual_forbid_integral_dtype
+            - TestAutogradForwardMode::test_make_dual_inference_tensor_in_inference_mode
+            - TestAutogradForwardMode::test_make_dual_torch_dispatch
+            - TestAutogradForwardMode::test_metadata_check_check_conj
+            - TestAutogradForwardMode::test_metadata_check_checks_ignores_size_zero
+            - TestAutogradForwardMode::test_metadata_check_checks_storage_numel
+            - TestAutogradForwardMode::test_metadata_check_ignore_storage_offset_for_zero_numel_tensor
+            - TestAutogradForwardMode::test_metadata_check_when_primal_has_conj_bit
+            - TestAutogradForwardMode::test_metadata_check_when_primal_has_neg_bit
+            - TestAutogradForwardMode::test_nested_level
+            - TestAutogradForwardMode::test_non_differentiable
+            - TestAutogradForwardMode::test_out_variant
+            - TestAutogradForwardMode::test_print
+            - TestAutogradForwardMode::test_set_fw_grad_having_own_fw_grad_at_same_level
+            - TestAutogradForwardMode::test_set_fwd_grad_enabled
+            - TestAutogradForwardMode::test_size_check
+            - TestAutogradForwardMode::test_view_inplace_always_creates_a_view
+            - TestAutogradForwardMode::test_view_inplace_differentiable_views
+            - TestAutogradForwardMode::test_view_inplace_non_differentiable_views
+            - TestAutogradFunctional::test_construct_standard_basis_for_base_tensor
+            - TestAutogradFunctional::test_construct_standard_basis_for_cuda_base_tensor
+            - TestAutogradFunctional::test_construct_standard_basis_for_cuda_logging_tensor
+            - TestAutogradFunctional::test_construct_standard_basis_for_logging_tensor
+            - TestAutogradFunctional::test_hessian_create_graph_vectorize_False_base_tensor
+            - TestAutogradFunctional::test_hessian_create_graph_vectorize_False_logging_tensor
+            - TestAutogradFunctional::test_hessian_create_graph_vectorize_True_base_tensor
+            - TestAutogradFunctional::test_hessian_create_graph_vectorize_True_logging_tensor
+            - TestAutogradFunctional::test_hessian_err_check_strict_base_tensor
+            - TestAutogradFunctional::test_hessian_err_check_strict_logging_tensor
+            - TestAutogradFunctional::test_hessian_err_check_strict_vectorize_base_tensor
+            - TestAutogradFunctional::test_hessian_err_check_strict_vectorize_logging_tensor
+            - TestAutogradFunctional::test_hessian_err_check_vectorize_False_base_tensor
+            - TestAutogradFunctional::test_hessian_err_check_vectorize_False_logging_tensor
+            - TestAutogradFunctional::test_hessian_err_check_vectorize_True_base_tensor
+            - TestAutogradFunctional::test_hessian_err_check_vectorize_True_logging_tensor
+            - TestAutogradFunctional::test_hessian_match_vhp_hvp_base_tensor
+            - TestAutogradFunctional::test_hessian_match_vhp_hvp_logging_tensor
+            - TestAutogradFunctional::test_hessian_no_grad_base_tensor
+            - TestAutogradFunctional::test_hessian_no_grad_logging_tensor
+            - TestAutogradFunctional::test_hessian_output_base_tensor
+            - TestAutogradFunctional::test_hessian_output_logging_tensor
+            - TestAutogradFunctional::test_hessian_output_vectorized_base_tensor
+            - TestAutogradFunctional::test_hessian_output_vectorized_logging_tensor
+            - TestAutogradFunctional::test_hessian_scalar_vectorize_False_base_tensor
+            - TestAutogradFunctional::test_hessian_scalar_vectorize_False_logging_tensor
+            - TestAutogradFunctional::test_hessian_scalar_vectorize_True_base_tensor
+            - TestAutogradFunctional::test_hessian_scalar_vectorize_True_logging_tensor
+            - TestAutogradFunctional::test_hessian_vectorize_correctness_multi_input_base_tensor
+            - TestAutogradFunctional::test_hessian_vectorize_correctness_multi_input_logging_tensor
+            - TestAutogradFunctional::test_hessian_vectorize_correctness_simple_base_tensor
+            - TestAutogradFunctional::test_hessian_vectorize_correctness_simple_logging_tensor
+            - TestAutogradFunctional::test_hessian_vectorize_correctness_unrelated_outputs_base_tensor
+            - TestAutogradFunctional::test_hessian_vectorize_correctness_unrelated_outputs_logging_tensor
+            - TestAutogradFunctional::test_hessian_vectorize_raises_no_warnings_base_tensor
+            - TestAutogradFunctional::test_hessian_vectorize_raises_no_warnings_logging_tensor
+            - TestAutogradFunctional::test_hvp_create_graph_base_tensor
+            - TestAutogradFunctional::test_hvp_create_graph_logging_tensor
+            - TestAutogradFunctional::test_hvp_err_check_base_tensor
+            - TestAutogradFunctional::test_hvp_err_check_logging_tensor
+            - TestAutogradFunctional::test_hvp_err_check_strict_base_tensor
+            - TestAutogradFunctional::test_hvp_err_check_strict_logging_tensor
+            - TestAutogradFunctional::test_hvp_no_grad_base_tensor
+            - TestAutogradFunctional::test_hvp_no_grad_logging_tensor
+            - TestAutogradFunctional::test_hvp_output_base_tensor
+            - TestAutogradFunctional::test_hvp_output_logging_tensor
+            - TestAutogradFunctional::test_hvp_scalar_base_tensor
+            - TestAutogradFunctional::test_hvp_scalar_logging_tensor
+            - TestAutogradFunctional::test_jacobian_create_graph_vectorize_False_base_tensor
+            - TestAutogradFunctional::test_jacobian_create_graph_vectorize_False_logging_tensor
+            - TestAutogradFunctional::test_jacobian_create_graph_vectorize_True_base_tensor
+            - TestAutogradFunctional::test_jacobian_create_graph_vectorize_True_logging_tensor
+            - TestAutogradFunctional::test_jacobian_err_check_strict_base_tensor
+            - TestAutogradFunctional::test_jacobian_err_check_strict_logging_tensor
+            - TestAutogradFunctional::test_jacobian_err_check_strict_vectorize_base_tensor
+            - TestAutogradFunctional::test_jacobian_err_check_strict_vectorize_logging_tensor
+            - TestAutogradFunctional::test_jacobian_err_check_vectorize_False_base_tensor
+            - TestAutogradFunctional::test_jacobian_err_check_vectorize_False_logging_tensor
+            - TestAutogradFunctional::test_jacobian_err_check_vectorize_True_base_tensor
+            - TestAutogradFunctional::test_jacobian_err_check_vectorize_True_logging_tensor
+            - TestAutogradFunctional::test_jacobian_match_vjp_jvp_base_tensor
+            - TestAutogradFunctional::test_jacobian_match_vjp_jvp_logging_tensor
+            - TestAutogradFunctional::test_jacobian_no_grad_base_tensor
+            - TestAutogradFunctional::test_jacobian_no_grad_logging_tensor
+            - TestAutogradFunctional::test_jacobian_output_base_tensor
+            - TestAutogradFunctional::test_jacobian_output_logging_tensor
+            - TestAutogradFunctional::test_jacobian_output_vectorized_base_tensor
+            - TestAutogradFunctional::test_jacobian_output_vectorized_logging_tensor
+            - TestAutogradFunctional::test_jacobian_scalar_base_tensor
+            - TestAutogradFunctional::test_jacobian_scalar_logging_tensor
+            - TestAutogradFunctional::test_jacobian_scalar_vectorized_base_tensor
+            - TestAutogradFunctional::test_jacobian_scalar_vectorized_logging_tensor
+            - TestAutogradFunctional::test_jacobian_vectorize_correctness_different_devices_base_tensor
+            - TestAutogradFunctional::test_jacobian_vectorize_correctness_different_devices_logging_tensor
+            - TestAutogradFunctional::test_jacobian_vectorize_correctness_different_dtype_base_tensor
+            - TestAutogradFunctional::test_jacobian_vectorize_correctness_different_dtype_logging_tensor
+            - TestAutogradFunctional::test_jacobian_vectorize_correctness_multi_input_base_tensor
+            - TestAutogradFunctional::test_jacobian_vectorize_correctness_multi_input_logging_tensor
+            - TestAutogradFunctional::test_jacobian_vectorize_correctness_multi_input_multi_output_base_tensor
+            - TestAutogradFunctional::test_jacobian_vectorize_correctness_multi_input_multi_output_logging_tensor
+            - TestAutogradFunctional::test_jacobian_vectorize_correctness_simple_base_tensor
+            - TestAutogradFunctional::test_jacobian_vectorize_correctness_simple_logging_tensor
+            - TestAutogradFunctional::test_jacobian_vectorize_correctness_unrelated_outputs_base_tensor
+            - TestAutogradFunctional::test_jacobian_vectorize_correctness_unrelated_outputs_logging_tensor
+            - TestAutogradFunctional::test_jacobian_vectorize_correctness_zero_dim_base_tensor
+            - TestAutogradFunctional::test_jacobian_vectorize_correctness_zero_dim_logging_tensor
+            - TestAutogradFunctional::test_jacobian_vectorize_raises_no_warnings_base_tensor
+            - TestAutogradFunctional::test_jacobian_vectorize_raises_no_warnings_logging_tensor
+            - TestAutogradFunctional::test_jvp_create_graph_base_tensor
+            - TestAutogradFunctional::test_jvp_create_graph_logging_tensor
+            - TestAutogradFunctional::test_jvp_err_check_base_tensor
+            - TestAutogradFunctional::test_jvp_err_check_logging_tensor
+            - TestAutogradFunctional::test_jvp_err_check_strict_base_tensor
+            - TestAutogradFunctional::test_jvp_err_check_strict_logging_tensor
+            - TestAutogradFunctional::test_jvp_no_grad_base_tensor
+            - TestAutogradFunctional::test_jvp_no_grad_logging_tensor
+            - TestAutogradFunctional::test_jvp_output_base_tensor
+            - TestAutogradFunctional::test_jvp_output_logging_tensor
+            - TestAutogradFunctional::test_jvp_scalar_base_tensor
+            - TestAutogradFunctional::test_jvp_scalar_logging_tensor
+            - TestAutogradFunctional::test_vhp_create_graph_base_tensor
+            - TestAutogradFunctional::test_vhp_create_graph_logging_tensor
+            - TestAutogradFunctional::test_vhp_err_check_base_tensor
+            - TestAutogradFunctional::test_vhp_err_check_logging_tensor
+            - TestAutogradFunctional::test_vhp_err_check_strict_base_tensor
+            - TestAutogradFunctional::test_vhp_err_check_strict_logging_tensor
+            - TestAutogradFunctional::test_vhp_no_grad_base_tensor
+            - TestAutogradFunctional::test_vhp_no_grad_logging_tensor
+            - TestAutogradFunctional::test_vhp_output_base_tensor
+            - TestAutogradFunctional::test_vhp_output_logging_tensor
+            - TestAutogradFunctional::test_vhp_scalar_base_tensor
+            - TestAutogradFunctional::test_vhp_scalar_logging_tensor
+            - TestAutogradFunctional::test_vjp_create_graph_base_tensor
+            - TestAutogradFunctional::test_vjp_create_graph_logging_tensor
+            - TestAutogradFunctional::test_vjp_err_check_base_tensor
+            - TestAutogradFunctional::test_vjp_err_check_logging_tensor
+            - TestAutogradFunctional::test_vjp_err_check_strict_base_tensor
+            - TestAutogradFunctional::test_vjp_err_check_strict_logging_tensor
+            - TestAutogradFunctional::test_vjp_no_grad_base_tensor
+            - TestAutogradFunctional::test_vjp_no_grad_logging_tensor
+            - TestAutogradFunctional::test_vjp_output_base_tensor
+            - TestAutogradFunctional::test_vjp_output_logging_tensor
+            - TestAutogradFunctional::test_vjp_scalar_base_tensor
+            - TestAutogradFunctional::test_vjp_scalar_logging_tensor
+            - TestAutogradInferenceMode::test_inference_mode_context_manager
+            - TestAutogradInferenceMode::test_inference_mode_decorator
+            - TestAutogradInferenceMode::test_inference_mode_existing_autograd_session
+            - TestAutogradInferenceMode::test_inference_mode_handle_direct_view_on_rebase
+            - TestAutogradInferenceMode::test_inference_mode_handle_indirect_view_on_rebase
+            - TestAutogradInferenceMode::test_inference_mode_inf_tensor_in_inf_mode_functional_op
+            - TestAutogradInferenceMode::test_inference_mode_inf_tensor_in_inf_mode_inplace_op
+            - TestAutogradInferenceMode::test_inference_mode_inf_tensor_in_inf_mode_view_op
+            - TestAutogradInferenceMode::test_inference_mode_inf_tensor_in_normal_mode_functional_op
+            - TestAutogradInferenceMode::test_inference_mode_inf_tensor_in_normal_mode_inplace_op
+            - TestAutogradInferenceMode::test_inference_mode_inf_tensor_in_normal_mode_view_op
+            - TestAutogradInferenceMode::test_inference_mode_tensor_creation
+            - TestAutogradInferenceMode::test_mix_inference_and_normal_tensor_functional_op
+            - TestAutogradInferenceMode::test_mix_inference_and_normal_tensor_inplace_op
+            - TestAutogradInferenceMode::test_mix_inference_and_normal_tensor_view_op
+            - TestAutogradInferenceMode::test_normal_tensor_inplace_output_in_inference_mode
+            - TestAutogradInferenceMode::test_normal_tensor_inplace_output_in_normal_mode
+            - TestAutogradInferenceMode::test_normal_tensor_view_output_in_inference_mode
+            - TestAutogradInferenceMode::test_normal_tensor_view_output_in_normal_mode
+            - TestAutogradLogging::test_logging
+            - TestAutogradMultipleDispatch::test_atan2_zero_gradient
+            - TestAutogradMultipleDispatch::test_backward_respects_torch_function
+            - TestAutogradMultipleDispatch::test_backward_single_threaded
+            - TestAutogradMultipleDispatch::test_backward_tls_stash
+            - TestAutogradMultipleDispatch::test_is_retain_graph
+            - TestAutogradMultipleDispatch::test_set_sequence_nr
+            - TestAutogradMultipleDispatch::test_trace_backward_nonsquare_171704
+            - TestAutogradStreamSynchronization::test_consumer_to_multi_producer_case_4_correctness
+            - TestAutogradStreamSynchronization::test_consumer_to_single_producer_case_3_correctness
+            - TestAutogradStreamSynchronization::test_consumer_to_single_producer_case_3_correctness_non_default_ambient_stream
+            - TestAutogradStreamSynchronization::test_consumer_to_single_producer_case_4_correctness
+            - TestFunctionAssertMessages::test_dirty_tensors_not_tuple_reports_type
+            - TestFunctionAssertMessages::test_mark_dirty_element_reports_index_and_type
+            - TestFunctionAssertMessages::test_mark_non_differentiable_element_reports_type
+            - TestFunctionAssertMessages::test_non_differentiable_not_tuple_reports_type
+            - TestFunctionAssertMessages::test_saved_for_forward_not_tuple_reports_type
+            - TestFunctionAssertMessages::test_to_save_not_tuple_reports_type
+            - TestMultithreadAutograd::test_cat_stack_r_to_c
+            - TestMultithreadAutograd::test_custom_function_propagates_errors_from_device_thread
+            - TestMultithreadAutograd::test_fork_join_in_middle
+            - TestMultithreadAutograd::test_multi_grad_all_hooks
+            - TestMultithreadAutograd::test_multi_grad_any_hooks
+            - TestMultithreadAutograd::test_multithreaded_exception_propagation
+            - TestMultithreadAutograd::test_preserve_backtrace
+            - TestMultithreadAutograd::test_python_thread_in_middle
+            - TestMultithreadAutograd::test_remove_obj_from_tls
+            - TestMultithreadAutograd::test_set_multithreading_enabled_as_context_manager_and_function
+            - TestMultithreadAutograd::test_simple_backward
+            - TestMultithreadAutograd::test_simple_backward_same_input
+            - TestNestedCheckpoint::test_checkpoint_curried_kwargs_do_not_collide_with_checkpoint_kwargs
+            - TestNestedCheckpoint::test_checkpoint_curried_method
+            - TestNestedCheckpoint::test_checkpoint_zero_arg_function
+            - TestNestedCheckpoint::test_nested_checkpoint
+            - TestNestedCheckpoint::test_nested_checkpoint_early_stop_False
+            - TestNestedCheckpoint::test_nested_checkpoint_early_stop_True
+            - TestNestedCheckpoint::test_nested_checkpoint_kwargs
+            - TestNestedCheckpoint::test_nested_checkpoint_kwargs_early_stop_False
+            - TestNestedCheckpoint::test_nested_checkpoint_kwargs_early_stop_True
+            - TestNestedCheckpoint::test_nested_checkpoint_non_tensor_inputs_and_outputs
+            - TestNestedCheckpoint::test_nested_checkpoint_non_tensor_inputs_and_outputs_early_stop_False
+            - TestNestedCheckpoint::test_nested_checkpoint_non_tensor_inputs_and_outputs_early_stop_True
+            - TestNestedCheckpoint::test_nested_checkpoint_reentrant_backwards
+            - TestNestedCheckpoint::test_nested_checkpoint_reentrant_backwards_early_stop_False
+            - TestNestedCheckpoint::test_nested_checkpoint_reentrant_backwards_early_stop_True
+            - TestNestedCheckpoint::test_nested_checkpoint_same_graph
+            - TestNestedCheckpoint::test_nested_checkpoint_same_graph_early_stop_False
+            - TestNestedCheckpoint::test_nested_checkpoint_same_graph_early_stop_True
+            - TestNestedCheckpoint::test_nested_checkpoint_set_early_stop
+            - TestNestedCheckpoint::test_nested_checkpoint_set_early_stop_no_recompution_needed
+            - TestNestedCheckpoint::test_nested_checkpoint_two_children
+            - TestNestedCheckpoint::test_nested_checkpoint_two_children_early_stop_False
+            - TestNestedCheckpoint::test_nested_checkpoint_two_children_early_stop_True
+            - TestSACAmbientSavedTensorsHooks::test_hook_outer_sac_inner_default_bypasses
+            - TestSACAmbientSavedTensorsHooks::test_hook_outer_sac_inner_opt_in_routes
+            - TestSACAmbientSavedTensorsHooks::test_hook_outer_sac_inner_opt_out_bypasses_silently
+            - TestSACAmbientSavedTensorsHooks::test_nested_checkpoint_ignores_internal_hooks
+            - TestSACAmbientSavedTensorsHooks::test_plain_checkpoint_no_warning
+            - TestSACAmbientSavedTensorsHooks::test_reentrant_rejects_flag
+            - TestSACAmbientSavedTensorsHooks::test_save_on_cpu_device_movement
+            - TestSACAmbientSavedTensorsHooks::test_save_on_cpu_opt_in_offloads_saved_tensor
+            - TestSelectiveActivationCheckpoint::test_auto_naming_mode_names
+            - TestSelectiveActivationCheckpoint::test_bad_inputs
+            - TestSelectiveActivationCheckpoint::test_can_only_trigger_recompute_once
+            - TestSelectiveActivationCheckpoint::test_flops_and_mem
+            - TestSelectiveActivationCheckpoint::test_function_with_more_than_one_output
+            - TestSelectiveActivationCheckpoint::test_function_with_non_tensor_output
+            - TestSelectiveActivationCheckpoint::test_mismatch_extra_invocation_during_recompute
+            - TestSelectiveActivationCheckpoint::test_mismatch_new_op_during_recompute
+            - TestSelectiveActivationCheckpoint::test_output_already_has_autograd_meta
+            - TestSelectiveActivationCheckpoint::test_policy_with_state
+            - TestSelectiveActivationCheckpoint::test_saved_tensors_hooks_fire_for_saved_tensors
+            - TestSelectiveActivationCheckpoint::test_saved_tensors_hooks_no_refcycle_with_stateful_owner
+            - TestSelectiveActivationCheckpoint::test_storage_lifetime
+            - TestSelectiveActivationCheckpoint::test_subclass_dispatching_sizes
+            - TestSelectiveActivationCheckpoint::test_version_counter
+          mode: skip  # does not engage the torch-spyre layer
+
+  global:
+    supported_dtypes:
+      - name: bfloat16
+      - name: bool
+      - name: float16
+      - name: float32
+      - name: float8_e4m3fn
+      - name: int32
+      - name: int64
+    supported_ops:
+      - name: _grouped_mm
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: _scaled_dot_product_fused_attention_overrideable
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: _scaled_mm
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: abs
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: abs_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: add
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: add_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: addmm
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: addmm_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: alias
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: all
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: all_gather_copy_in
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: allgather_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: allgather_coalesced_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: allgather_into_tensor_coalesced_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: allgather_run
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: allreduce_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: allreduce_coalesced_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: allreduce_run
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: alltoall_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: alltoall_base_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: amax
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: amin
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: any
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: arange
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: argmax
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: argmin
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: as_strided
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: as_strided_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: barrier
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: batched_matmul
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: bitwise_and
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: bitwise_not
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: bitwise_not_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: bitwise_or
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: bitwise_xor
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: bmm
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: bmm_fp8
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: broadcast_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: broadcast_run
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: cat
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: causal_mask
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: ceil
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: chunk_cat
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: clamp
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: clamp_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: constant
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: constant_pad_nd
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: conv2d
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: conv2d_with_bias
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: convolution
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: copy_forced
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: copy_from_d2d
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: cos
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: cumsum
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: cumsum_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: cumsum_cpu_fallback
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: dequantize_fp8_with_scale
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: div
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: div_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: embedding
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: empty
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: empty_strided
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: eq
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: eq_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: exp
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: exp_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: exx2
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: fill_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: flip
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: floor
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: floor_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: full
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: gather_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: gather_into_tensor_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: ge
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: ge_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: gelu
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: gt
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: gt_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: index
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: index_add
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: index_copy
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: index_select
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: isin
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: keep_by_index
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: kv_window
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: layer_norm
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: layernormnorm
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: layernormscale
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: le
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: le_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: linalg_vector_norm
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: linear
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: log
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: log_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: logical_not
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: logical_not_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: lt
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: lt_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: masked_scatter
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: max
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: max_default_int64_fallback
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: max_dim_int64_fallback
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: maximum
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: mean
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: min
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: min_dim_int64_fallback
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: minimum
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: mish
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: mm
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: mul
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: mul_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: ne
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: ne_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: neg
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: neg_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: new_ones
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: normal_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: ones
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: overwrite
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: overwrite_f
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: pow
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: qfp8ch
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: qfp8wt
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: quantize_fp8_with_scale
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: quantize_weight_fp8_with_scale
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: quantscalepertokenfp8
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: random_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: reciprocal
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: reciprocal_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: recv_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: recv_any_source_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: reduce_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: reduce_scatter_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: reduce_scatter_tensor_coalesced_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: relu
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: relu_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: repeat
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: reshape_via_cpu
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: resize_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: restickify
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: rms_norm
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: rsqrt
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: rsqrt_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: scaled_bmm
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: scaled_mm
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: scatter_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: send
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: set_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: sigmoid
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: sigmoid_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: sign
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: silu
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: sin
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: sliding_window_attention
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: softplus
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: split_with_sizes_copy
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: spyre
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: sqrt
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: sqrt_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: stack
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: stagger_to_standard_ea
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: sub
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: sub_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: sum
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: tanh
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: tanh_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: to_dtype_cpu
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: to_dtype_d2d
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: topk
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: topkindex
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: topkvalue
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: tril
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: triu
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: triu_cpu
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: trunc
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: trunc_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: unfold
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: uniform_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: view
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: wait_work
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: where
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: zero_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: clip
+      - name: equal
+      - name: greaterequal
+      - name: greaterthan
+      - name: identity
+      - name: lesserequal
+      - name: lesserthan
+      - name: notequal
+      - name: prod
+      - name: realdiv
+      - name: relufwd
+      - name: to_dtype
+      - name: where3

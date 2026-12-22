@@ -1,0 +1,1595 @@
+# test-discovery merged config from run test_unbacked_symints_log_20261219_104839 (test_merged_annotated.yaml), written by decide.py 2026-12-22.
+test_suite_config:
+  labels: [trunk]
+  files:
+    - path: ${TORCH_ROOT}/test/inductor/test_unbacked_symints.py
+      unlisted_test_mode: skip
+      tests:
+        # Exercises torch.override_optimization_hint on unbacked symints in eager, compiled, and FX passes.
+        # Multi-hint use and the backed-symbol rejection are enforced in dynamo host code, not the Spyre backend.
+        # Device work is limited to simple copies and constants, so these pass deterministically on Spyre.
+        - names:
+            - TestUnbackedSymints::test_override_optimization_hint_compiled
+            - TestUnbackedSymints::test_override_optimization_hint_eager
+            - TestUnbackedSymints::test_override_optimization_hint_in_fx_pass
+            - TestUnbackedSymints::test_override_optimization_hint_multiple_items
+            - TestUnbackedSymints::test_override_optimization_hint_rejects_backed_symbol
+          mode: mandatory_success
+        # These tests exercise unbacked SymInts via autotune with unbacked strides and slicing on a subclass.
+        # Spyre autotuning cannot compare unbacked symints, which lack concrete values for jobplan setup.
+        # Subclass slices fail in all dynamic modes; device tensors lack the required SpyreTensorLayout.
+        - names:
+            - TestUnbackedSymints::test_autotune_with_unbacked_stride
+            - TestUnbackedSymints::test_unbacked_slice_on_subclass
+          mode: xfail  # xfail: RuntimeError
+        # Covers unbacked SymInts in matmuls, einsum, softmax, cat, split, repeat, slicing, SDPA, and Triton.
+        # All fail at lowering: symbolic stick dims, batchmatmul restickify limits, and modulo-by-zero.
+        # Spyre also lacks UInt64/Double dtypes, and unbacked symbols break sympy relationals and guards.
+        - names:
+            - TestUnbackedSymints::test_autotuning
+            - TestUnbackedSymints::test_cat_sympy_channels_last_contiguous
+            - TestUnbackedSymints::test_combo_kernel_size_hint_failure
+            - TestUnbackedSymints::test_einsum
+            - TestUnbackedSymints::test_equivalent_backed_unbacked
+            - TestUnbackedSymints::test_fmod_with_out_arg
+            - TestUnbackedSymints::test_inplace_multidim_dynamic_slice_tensor_bound
+            - TestUnbackedSymints::test_issue_143498
+            - TestUnbackedSymints::test_mm_and_friends
+            - TestUnbackedSymints::test_override_optimization_hint_compiled_tolist
+            - TestUnbackedSymints::test_repeat_interleave_with_unbacked_scalar
+            - TestUnbackedSymints::test_sdfpa_unbacked_strides
+            - TestUnbackedSymints::test_sdpfa
+            - TestUnbackedSymints::test_slice_unbacked_bindings_with_later_constraint
+            - TestUnbackedSymints::test_softmax
+            - TestUnbackedSymints::test_split_with_sizes
+            - TestUnbackedSymints::test_standalone_compile_reuses_fallback_unbacked_binding
+            - TestUnbackedSymints::test_triton_kernel_with_unbacked_symint_fallback
+            - TestUnbackedSymints::test_triton_pow_symbolic_int_exponent
+            - TestUnbackedSymints::test_triton_pow_symbolic_negative_int_exponent
+            - TestUnbackedSymints::test_triton_pow_type_mismatch
+            - TestUnbackedSymints::test_triton_trunc_float_scalar_tensor_preserves_positive_zero
+            - TestUnbackedSymints::test_triton_trunc_large_float_scalar_tensor
+            - TestUnbackedSymints::test_unbacked_linear_layer_norm_input
+            - TestUnbackedSymints::test_unbacked_range_tree_divisor
+            - TestUnbackedSymints::test_unbacked_repeat
+            - TestUnbackedSymints::test_view_of_slice
+          mode: xfail  # xfail: torch._inductor.exc.InductorError
+        # torch.compile tests of unbacked SymInts: broadcast_tensors, int(size), pointwise-reduction fusion.
+        # Each fails when the compiled wrapper references u0, an unbacked symint never bound in scope.
+        # Ordinary dynamic sizes flow through sdsc symbol_ids; unbacked symints have no codegen path.
+        - names:
+            - TestUnbackedSymints::test_broadcast_tensors
+            - TestUnbackedSymints::test_to_int_with_unbacked_size
+            - TestUnbackedSymints::test_vertical_pointwise_reduction_fusion
+          mode: xfail  # xfail: NameError
+        # These tests exercise unbacked SymInts via expand, runtime asserts, and nonzero in inference mode.
+        # They fail because spyre has no kernel for aten::nonzero or aten::_index_put_impl_.
+        # nonzero's data-dependent output shape also conflicts with Spyre's static-shape jobplan model.
+        - names:
+            - TestUnbackedSymints::test_expand
+            - TestUnbackedSymints::test_expand_ok_with_runtime_assert
+            - TestUnbackedSymints::test_nonzero_in_inference_mode
+          mode: xfail  # xfail: NotImplementedError
+        # Exercises aten.slice_scatter with an unbacked symint end and an invalid src tensor size.
+        # Expects eager's shape-check AssertionError but Spyre aborts during lowering with a different error.
+        # Spyre cannot guard on data-dependent symints, raising LoweringException: GuardOnDataDependentSym.
+        - names:
+            - TestUnbackedSymints::test_slice_scatter_dynamic_end_invalid_src_size
+          mode: xfail  # xfail: AssertionError
+        # Exercises masked_scatter where the result extent is an unbacked symint derived from a boolean mask.
+        # It fails during dynamo tracing and symbolic-shape solving, before Spyre compilation or execution.
+        # masked_scatter is supported on Spyre, but the compiler needs static shapes, not unbacked symints.
+        - names:
+            - TestUnbackedSymints::test_unbacked_masked_scatter
+          mode: xfail  # xfail: UNKNOWN
+        # Tests unbacked SymInt optimization-hint overrides, stride-order divisibility, and Triton grids.
+        # Only Dynamo/Inductor symbolic-shape code runs; Spyre uses its own op library, not Triton codegen.
+        # test_triton_kernel_grid fails on an ImportError of triton_utils.add_kernel, a torch version mismatch.
+        - names:
+            - TestUnbackedSymints::test_override_optimization_hint_concrete_int_noop
+            - TestUnbackedSymints::test_override_optimization_hint_rejects_derived_expression
+            - TestUnbackedSymints::test_override_optimization_hint_rejects_non_int_val
+            - TestUnbackedSymints::test_override_optimization_hint_rejects_wrong_type
+            - TestUnbackedSymints::test_python_wrapper_binds_symbol_from_compound_input_expr
+            - TestUnbackedSymints::test_stride_order_uses_unbacked_optimization_hint
+            - TestUnbackedSymints::test_stride_ordered_handles_reciprocal_in_divisibility_check
+            - TestUnbackedSymints::test_stride_ordered_rejects_unproved_unbacked_layout
+            - TestUnbackedSymints::test_stride_ordered_uses_symbolic_divisibility
+            - TestUnbackedSymints::test_triton_kernel_grid
+          mode: skip  # does not engage the torch-spyre layer
+
+  global:
+    supported_dtypes:
+      - name: bfloat16
+      - name: bool
+      - name: float16
+      - name: float32
+      - name: float8_e4m3fn
+      - name: int32
+      - name: int64
+    supported_ops:
+      - name: _grouped_mm
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: _scaled_dot_product_fused_attention_overrideable
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: _scaled_mm
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: abs
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: abs_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: add
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: add_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: addmm
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: addmm_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: alias
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: all
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: all_gather_copy_in
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: allgather_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: allgather_coalesced_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: allgather_into_tensor_coalesced_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: allgather_run
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: allreduce_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: allreduce_coalesced_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: allreduce_run
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: alltoall_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: alltoall_base_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: amax
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: amin
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: any
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: arange
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: argmax
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: argmin
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: as_strided
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: as_strided_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: barrier
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: batched_matmul
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: bitwise_and
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: bitwise_not
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: bitwise_not_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: bitwise_or
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: bitwise_xor
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: bmm
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: bmm_fp8
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: broadcast_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: broadcast_run
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: cat
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: causal_mask
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: ceil
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: chunk_cat
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: clamp
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: clamp_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: constant
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: constant_pad_nd
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: conv2d
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: conv2d_with_bias
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: convolution
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: copy_forced
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: copy_from_d2d
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: cos
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: cumsum
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: cumsum_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: cumsum_cpu_fallback
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: dequantize_fp8_with_scale
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: div
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: div_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: embedding
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: empty
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: empty_strided
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: eq
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: eq_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: exp
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: exp_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: exx2
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: fill_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: flip
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: floor
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: floor_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: full
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: gather_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: gather_into_tensor_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: ge
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: ge_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: gelu
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: gt
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: gt_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: index
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: index_add
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: index_copy
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: index_select
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: isin
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: keep_by_index
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: kv_window
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: layer_norm
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: layernormnorm
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: layernormscale
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: le
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: le_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: linalg_vector_norm
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: linear
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: log
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: log_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: logical_not
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: logical_not_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: lt
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: lt_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: masked_scatter
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: max
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: max_default_int64_fallback
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: max_dim_int64_fallback
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: maximum
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: mean
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: min
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: min_dim_int64_fallback
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: minimum
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: mish
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: mm
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: mul
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: mul_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: ne
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: ne_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: neg
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: neg_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: new_ones
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: normal_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: ones
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: overwrite
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: overwrite_f
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: pow
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: qfp8ch
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: qfp8wt
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: quantize_fp8_with_scale
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: quantize_weight_fp8_with_scale
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: quantscalepertokenfp8
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: random_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: reciprocal
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: reciprocal_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: recv_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: recv_any_source_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: reduce_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: reduce_scatter_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: reduce_scatter_tensor_coalesced_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: relu
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: relu_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: repeat
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: reshape_via_cpu
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: resize_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: restickify
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: rms_norm
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: rsqrt
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: rsqrt_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: scaled_bmm
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: scaled_mm
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: scatter_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: send
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: set_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: sigmoid
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: sigmoid_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: sign
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: silu
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: sin
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: sliding_window_attention
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: softplus
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: split_with_sizes_copy
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: spyre
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: sqrt
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: sqrt_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: stack
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: stagger_to_standard_ea
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: sub
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: sub_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: sum
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: tanh
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: tanh_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: to_dtype_cpu
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: to_dtype_d2d
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: topk
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: topkindex
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: topkvalue
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: tril
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: triu
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: triu_cpu
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: trunc
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: trunc_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: unfold
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: uniform_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: view
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: wait_work
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: where
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: zero_
+        dtypes:
+          - name: bfloat16
+          - name: bool
+          - name: float16
+          - name: float8_e4m3fn
+          - name: int32
+          - name: int64
+      - name: clip
+      - name: equal
+      - name: greaterequal
+      - name: greaterthan
+      - name: identity
+      - name: lesserequal
+      - name: lesserthan
+      - name: notequal
+      - name: prod
+      - name: realdiv
+      - name: relufwd
+      - name: to_dtype
+      - name: where3
