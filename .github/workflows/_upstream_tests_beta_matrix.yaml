@@ -232,6 +232,18 @@ jobs:
             config: inductor-test_custom_op_autotune.yaml
           - name: Inducotr test custom post grad passes
             config: inductor-test_custom_post_grad_passes.yaml
+          - name: Inductor flex attention
+            config: inductor-test_flex_attention.yaml
+          - name: Inductor unbacked symints
+            config: inductor-test_unbacked_symints.yaml
+          - name: Autograd
+            config: test_autograd.yaml
+          - name: Decomp
+            config: test_decomp.yaml
+          - name: Testing
+            config: test_testing.yaml
+          - name: Transformers
+            config: test_transformers.yaml
           # All xfail tests. Will result in zero tests collected in "no xfail" mode.
           # There are some mandatory success tests which have been commented out due a potential exclude bug.
           # Once the bug is resolved, this config can be enabled.
