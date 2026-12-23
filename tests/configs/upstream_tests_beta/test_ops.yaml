@@ -241,6 +241,15 @@ test_suite_config:
             - TestCommon::test_python_ref_executor
           mode: xfail  # xfail: NotImplementedError, torch._inductor.exc.InductorError
           tags:
+            - platform__s390x
+          edits:
+            ops:
+              exclude:
+                - name: _refs_view_as_complex_executor_aten  # skip: float16 crashes the CI worker on s390x (#7141)
+        - names:
+            - TestCommon::test_python_ref_executor
+          mode: xfail  # xfail: NotImplementedError, torch._inductor.exc.InductorError
+          tags:
             - platform__ppc64le
           edits:
             ops:
@@ -256,6 +265,15 @@ test_suite_config:
             - TestFakeTensor::test_fake_crossref_backward_no_amp
             - TestForwardADWithScalars::test_0d_tensor_with_python_scalar
           mode: xfail  # xfail: dxp_standalone not detected
+        - names:
+            - TestCommon::test_python_ref_torch_fallback
+          mode: xfail  # xfail: dxp_standalone not detected
+          tags:
+            - platform__s390x
+          edits:
+            ops:
+              exclude:
+                - name: _refs_view_as_complex  # skip: float16 crashes the CI worker on s390x (#7141)
         # These tests exercise various operations (e.g., add, addmm, bitwise_and) across different dtypes.
         # They are classified as xfail due to unsupported dtypes and type conversion limitations on Spyre.
         # bitwise_and is excluded (not xfailed): uint8 SIGABRTs inside the
