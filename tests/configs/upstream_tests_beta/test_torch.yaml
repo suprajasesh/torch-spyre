@@ -152,6 +152,24 @@ test_suite_config:
             - TestTorchDeviceType::test_where_scalar_handcrafted_values
             - TestTorchDeviceType::test_item
           mode: xfail   # xfail: dxp_standalone not detected
+        - names:
+            - TestTorchDeviceType::test_lazy_clone_view_materialize
+          mode: xfail   # xfail: dxp_standalone not detected
+          tags:
+            - platform__ppc64le
+          edits:
+            dtypes:
+              exclude:
+                - name: uint8  # skip: crashes the CI worker on ppc64le (#7141)
+        - names:
+            - TestTorchDeviceType::test_lazy_clone_binary_op_no_materialize
+          mode: xfail   # xfail: dxp_standalone not detected
+          tags:
+            - platform__ppc64le
+          edits:
+            dtypes:
+              exclude:
+                - name: bool  # skip: crashes the CI worker on ppc64le (#7141)
         # These tests exercise various tensor operations and dtypes, including clamp, copy_, diff, gradient, and put_accumulate.
         # They are classified as xfail due to NotImplementedError and InductorError, indicating unsupported ops or dtypes.
         # Relevant Spyre limitations include missing support for certain dtypes and ops, such as random_ and dxp_standalone.
