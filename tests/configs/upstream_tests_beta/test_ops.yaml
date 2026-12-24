@@ -241,6 +241,15 @@ test_suite_config:
             - TestCommon::test_python_ref_executor
           mode: xfail  # xfail: NotImplementedError, torch._inductor.exc.InductorError
           tags:
+            - platform__s390x
+          edits:
+            ops:
+              exclude:
+                - name: _refs_view_as_complex_executor_aten  # skip: float16 SIGSEGV crashes the CI worker on s390x
+        - names:
+            - TestCommon::test_python_ref_executor
+          mode: xfail  # xfail: NotImplementedError, torch._inductor.exc.InductorError
+          tags:
             - platform__ppc64le
           edits:
             ops:

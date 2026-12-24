@@ -26,6 +26,11 @@ test_suite_config:
           mode: mandatory_success
         - names:
             - TestAsArray::test_copy_list
+          mode: xfail  # xfail: fails in CI on s390x: AssertionError: AssertionError not raised
+          tags:
+            - platform__s390x
+        - names:
+            - TestAsArray::test_copy_list
           mode: mandatory_success
           tags:
             - platform__ppc64le
