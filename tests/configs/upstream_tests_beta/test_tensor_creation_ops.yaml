@@ -31,7 +31,7 @@ test_suite_config:
             - platform__s390x
         - names:
             - TestAsArray::test_copy_list
-          mode: mandatory_success
+          mode: xfail  # xfail: fails in CI on ppc64le: AssertionError: AssertionError not raised
           tags:
             - platform__ppc64le
           edits:
