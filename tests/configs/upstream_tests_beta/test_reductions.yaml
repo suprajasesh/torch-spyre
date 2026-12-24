@@ -189,6 +189,11 @@ test_suite_config:
             - TestReductions::test_mode_boolean
             - TestReductions::test_mode_wrong_dtype
           mode: xfail  # xfail: RuntimeError
+        - names:
+            - TestReductions::test_dim_reduction_less_than_64
+          mode: skip  # skip: SIGSEGV crashes the CI worker on ppc64le
+          tags:
+            - platform__ppc64le
         # These tests exercise the mean reduction op with out-of-bounds dimension indices.
         # They are xfail due to a TorchRuntimeError during fake tensor creation for invalid dims.
         # This highlights a limitation in Spyre's graph compilation for error handling paths.
