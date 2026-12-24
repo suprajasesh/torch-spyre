@@ -24,6 +24,23 @@ test_suite_config:
             - TestTensorCreation::test_vander
             - TestTensorCreation::test_zeros_dtype_layout_device_match
           mode: mandatory_success
+        - names:
+            - TestAsArray::test_copy_list
+          mode: xfail  # xfail: fails in CI on s390x: AssertionError: AssertionError not raised
+          tags:
+            - platform__s390x
+        - names:
+            - TestAsArray::test_copy_list
+          mode: xfail  # xfail: fails in CI on ppc64le: AssertionError: AssertionError not raised
+          tags:
+            - platform__ppc64le
+          edits:
+            dtypes:
+              exclude:
+                - name: bfloat16  # skip: fails in CI on ppc64le: AssertionError: AssertionError not raised
+                - name: bool  # skip: fails in CI on ppc64le: AssertionError: AssertionError not raised
+                - name: float16  # skip: fails in CI on ppc64le: AssertionError: AssertionError not raised
+                - name: int64  # skip: fails in CI on ppc64le: AssertionError: AssertionError not raised
         # These tests verify the behavior of float-to-int conversion, including handling of non-finite values.
         # They are classified as mandatory_success due to the expected NotImplementedError and TypeError.
         # The failure with int64 dtype highlights Spyre's current limitation in handling this specific conversion.

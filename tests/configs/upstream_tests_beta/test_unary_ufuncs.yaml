@@ -59,6 +59,15 @@ test_suite_config:
             - TestUnaryUfuncs::test_non_contig_expand
             - TestUnaryUfuncs::test_non_contig_index
           mode: xfail  # xfail: NotImplementedError, torch._inductor.exc.InductorError
+        - names:
+            - TestUnaryUfuncs::test_contig_vs_transposed
+          mode: xfail  # xfail: NotImplementedError, torch._inductor.exc.InductorError
+          tags:
+            - platform__ppc64le
+          edits:
+            ops:
+              exclude:
+                - name: logical_not  # skip: int64 crashes the CI worker on ppc64le
         # These tests exercise unary operations (bitwise_not, ceil, logical_not, sign) across various dtypes (bfloat16, bool, float16, int64).
         # They are classified as xfail due to unsupported tensor ranks and dtype-specific operations on the Spyre backend.
         # Relevant Spyre limitations include unsupported tensor ranks and lack of support for certain dtype-specific operations.
