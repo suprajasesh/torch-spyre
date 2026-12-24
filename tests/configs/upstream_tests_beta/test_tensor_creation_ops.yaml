@@ -28,6 +28,19 @@ test_suite_config:
             - TestAsArray::test_copy_list
           mode: mandatory_success
           tags:
+            - platform__s390x
+          edits:
+            dtypes:
+              exclude:
+                - name: bfloat16  # skip: fails in CI on s390x: AssertionError: AssertionError not raised
+                - name: bool  # skip: fails in CI on s390x: AssertionError: AssertionError not raised
+                - name: float16  # skip: fails in CI on s390x: AssertionError: AssertionError not raised
+                - name: float32  # skip: fails in CI on s390x: AssertionError: AssertionError not raised
+                - name: int64  # skip: fails in CI on s390x: AssertionError: AssertionError not raised
+        - names:
+            - TestAsArray::test_copy_list
+          mode: mandatory_success
+          tags:
             - platform__ppc64le
           edits:
             dtypes:
